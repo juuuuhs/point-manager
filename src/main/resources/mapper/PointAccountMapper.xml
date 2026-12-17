@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.pointmanager.mapper.PointAccountMapper">
+
+    <!-- 내 계정 목록 (서비스 이름, 로그인 URL 까지 같이) -->
+    <select id="findByUserId" resultType="com.pointmanager.dto.PointAccountDto">
+        SELECT a.*, s.name AS service_name, s.login_url
+        FROM point_accounts a
+         JOIN point_services s ON a.service_id = s.id
+        WHERE a.user_id = #{userId}
+        ORDER BY a.id
+    </select>
+
+    <!-- 번호로 하나 (내 것만) -->
+    <select id="findByIdAndUserId" resultType="com.pointmanager.dto.PointAccountDto">
+        SELECT a.*, s.name AS service_name, s.login_url
+        FROM point_accounts a
+                 JOIN point_services s ON a.service_id = s.id
+        WHERE a.id = #{id} AND a.user_id = #{userId}
+    </select>
+
+    <!-- 저장 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into point_accounts(user_id, service_id, registered_email, memo, last_used_date)
+            values (#{userId},#{serviceId},#{registeredEmail},#{memo},#{lastUsedDate})
+    </insert>
+
+    <!--  수정 -->
+        <update id="update">
+            update point_accounts
+            set service_id = #{serviceId},registered_email = #{registeredEmail},memo = #{memo},last_used_date=#{lastUsedDate}
+            where id = #{id}
+            and user_id = #{userId}
+        </update>
+
+        <delete id="delete">
+            delete from point_accounts where id = #{id} and user_id = #{userId}
+        </delete>
+    <!-- 최종이용일을 오늘로 -->
+    <update id="updateLastUsedDate">
+        update point_accounts   
+        set last_used_date = curdate()
+        where id = #{id}
+    </update>
+</mapper>

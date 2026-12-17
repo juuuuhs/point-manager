@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('残高')}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <!-- 제목 -->
+    <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-2">
+        <div>
+            <a th:href="@{/accounts}" class="text-secondary small text-decoration-none">
+                <i class="bi bi-chevron-left"></i> マイポイント
+            </a>
+            <h1 class="page-title h3 mt-2" th:text="${account.serviceName} + ' の残高'">楽天ポイント の残高</h1>
+        </div>
+        <a th:href="${account.loginUrl}" target="_blank" class="btn btn-outline-secondary">
+            ログインページ<i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+    </div>
+
+    <!-- 알림 -->
+    <div class="alert alert-info" th:if="${param.accountCreated}">
+        <i class="bi bi-check-circle me-1"></i>アカウントを登録しました。続けて残高を追加しましょう。
+    </div>
+    <div class="alert alert-success" th:if="${param.added}"><i class="bi bi-check-circle me-1"></i>追加しました。</div>
+    <div class="alert alert-success" th:if="${param.deleted}"><i class="bi bi-check-circle me-1"></i>削除しました。</div>
+    <div class="alert alert-success" th:if="${param.used}">
+        <i class="bi bi-check-circle me-1"></i>ポイントを使用しました。最終利用日を今日に更新しました。
+    </div>
+    <div class="alert alert-danger" th:if="${param.useError}">
+        <i class="bi bi-exclamation-circle me-1"></i>使用ポイントが残高を超えています。
+    </div>
+
+    <div class="row g-4">
+        <!-- 왼쪽: 합계 + 잔액 목록 -->
+        <div class="col-lg-8">
+            <div class="card stat-card mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="icon-box"><i class="bi bi-coin"></i></span>
+                    <div>
+                        <div class="stat-label">合計ポイント</div>
+                        <div class="stat-value">
+                            <span th:text="${#numbers.formatInteger(total, 1, 'COMMA')}">1,500</span><span class="stat-unit">pt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card table-card">
+                <div class="card-header"><i class="bi bi-list-ul me-2"></i>残高の内訳</div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">種類</th>
+                            <th class="text-end">ポイント</th>
+                            <th>有効期限</th>
+                            <th class="pe-4"></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="b : ${balances}">
+                            <td class="ps-4">
+                                <span th:if="${b.pointType == 'LIMITED'}" class="badge rounded-pill badge-limited">期間限定</span>
+                                <span th:unless="${b.pointType == 'LIMITED'}" class="badge rounded-pill text-bg-light border">通常</span>
+                            </td>
+                            <td class="text-end fw-bold" th:text="${#numbers.formatInteger(b.points, 1, 'COMMA')}">1,200</td>
+                            <td>
+                                <span th:if="${b.expireDate == null}" class="text-secondary">無期限</span>
+                                <span th:unless="${b.expireDate == null}" th:text="${#temporals.format(b.expireDate, 'yyyy/MM/dd')}">2027/10/31</span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="d-flex justify-content-end align-items-center gap-1">
+                                    <!-- 사용 -->
+                                    <form th:action="@{/accounts/{aid}/balances/{id}/use(aid=${account.id}, id=${b.id})}"
+                                          method="post" class="d-flex gap-1">
+                                        <input type="number" name="amount" class="form-control form-control-sm" style="width: 90px;"
+                                               min="1" th:max="${b.points}" placeholder="pt" required>
+                                        <button type="submit" class="btn btn-sm btn-soft-primary text-nowrap">使う</button>
+                                    </form>
+                                    <!-- 삭제 (그대로) -->
+                                    <form th:action="@{/accounts/{aid}/balances/{id}/delete(aid=${account.id}, id=${b.id})}"
+                                          method="post" onsubmit="return confirm('本当に削除しますか？');">
+                                        <button type="submit" class="btn btn-sm btn-light text-danger" title="削除">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                <!-- 이용 내역 -->
+                                <div class="card table-card mt-4">
+                                    <div class="card-header">
+                                        <i class="bi bi-clock-history me-2"></i>利用履歴<span class="text-secondary fw-normal small ms-2">最新10件</span>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table align-middle">
+                                            <thead>
+                                            <tr>
+                                                <th class="ps-4">日時</th>
+                                                <th>種類</th>
+                                                <th class="text-end pe-4">使用ポイント</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr th:each="u : ${usages}">
+                                                <td class="ps-4 text-secondary" th:text="${#temporals.format(u.usedAt, 'yyyy/MM/dd HH:mm')}">2026/12/13 14:30</td>
+                                                <td>
+                                                    <span th:if="${u.pointType == 'LIMITED'}" class="badge rounded-pill badge-limited">期間限定</span>
+                                                    <span th:unless="${u.pointType == 'LIMITED'}" class="badge rounded-pill text-bg-light border">通常</span>
+                                                </td>
+                                                <td class="text-end pe-4 fw-bold text-danger" th:text="'-' + ${#numbers.formatInteger(u.points, 1, 'COMMA')}">-300</td>
+                                            </tr>
+                                            <tr th:if="${#lists.isEmpty(usages)}">
+                                                <td colspan="3" class="text-center text-secondary py-4">まだ利用履歴はありません</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(balances)}">
+                            <td colspan="4" class="text-center text-secondary py-4">
+                                残高が登録されていません。右のフォームから追加しましょう。
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 오른쪽: 추가 폼 -->
+        <div class="col-lg-4">
+            <div class="card p-4">
+                <h2 class="h6 fw-bold mb-3"><i class="bi bi-plus-circle me-2 text-primary"></i>残高を追加</h2>
+                <form th:action="@{/accounts/{aid}/balances(aid=${account.id})}" th:object="${balance}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">種類</label>
+                        <select th:field="*{pointType}" class="form-select">
+                            <option value="NORMAL">通常ポイント</option>
+                            <option value="LIMITED">期間限定ポイント</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">ポイント <span class="text-danger">*</span></label>
+                        <div class="input-group has-validation">
+                            <input type="number" th:field="*{points}" class="form-control" placeholder="例）1200"
+                                   th:errorclass="is-invalid" th:autofocus="${param.accountCreated != null}">
+                            <span class="input-group-text">pt</span>
+                            <div class="invalid-feedback" th:errors="*{points}"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-medium">有効期限</label>
+                        <input type="date" th:field="*{expireDate}" class="form-control">
+                        <div class="form-text">期限が無い場合は空欄（無期限）</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">追加する</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

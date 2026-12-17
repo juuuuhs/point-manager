@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('ホーム')}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<!-- ===== 1. 첫 화면 (Hero) ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <!-- 왼쪽: 문구 + 버튼 -->
+            <div class="col-lg-6">
+                <span class="hero-badge mb-3"><i class="bi bi-stars me-1"></i>ポイ活をもっとシンプルに</span>
+                <h1 class="hero-title display-5 mt-3 mb-3">ポイントの有効期限、<br>もう見逃さない。</h1>
+                <p class="lead text-secondary mb-4">
+                    楽天、PayPay、dポイント…バラバラに貯まったポイントを一か所で管理。
+                    もうすぐ消えるポイントと、使っていないアカウントをお知らせします。
+                </p>
+
+                <!-- 로그인 안 했을 때 -->
+                <div class="d-flex flex-wrap gap-2" sec:authorize="isAnonymous()">
+                    <a th:href="@{/signup}" class="btn btn-primary btn-lg px-4">無料で始める</a>
+                    <a th:href="@{/login}" class="btn btn-outline-secondary btn-lg px-4 bg-white">ログイン</a>
+                </div>
+                <!-- 로그인 했을 때 -->
+                <div sec:authorize="isAuthenticated()">
+                    <a th:href="@{/dashboard}" class="btn btn-primary btn-lg px-4">
+                        ダッシュボードへ<i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 오른쪽: 미리보기 카드 (화면 예시) -->
+            <div class="col-lg-6">
+                <div class="card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold">ダッシュボード</span>
+                        <span class="badge text-bg-light">プレビュー</span>
+                    </div>
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-4"><div class="p-2 rounded-3 bg-light"><div class="small text-muted">合計</div><div class="fw-bold">12,480</div></div></div>
+                        <div class="col-4"><div class="p-2 rounded-3 bg-light"><div class="small text-muted">失効間近</div><div class="fw-bold text-danger">300</div></div></div>
+                        <div class="col-4"><div class="p-2 rounded-3 bg-light"><div class="small text-muted">休眠</div><div class="fw-bold text-warning">1件</div></div></div>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span><i class="bi bi-circle-fill text-danger me-2 small"></i>楽天ポイント（期間限定）</span>
+                            <span class="badge text-bg-danger">あと3日</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span><i class="bi bi-circle-fill text-warning me-2 small"></i>PayPayポイント</span>
+                            <span class="badge text-bg-warning">あと21日</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span><i class="bi bi-moon-stars me-2 text-secondary"></i>dポイント</span>
+                            <span class="badge text-bg-secondary">休眠 214日</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 2. 기능 소개 ===== -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">ポイントまとめ帳でできること</h2>
+        <p class="section-lead">貯めたポイントを、ちゃんと使い切るために。</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <span class="icon-box danger mb-3"><i class="bi bi-alarm"></i></span>
+                    <h5 class="fw-bold">有効期限アラート</h5>
+                    <p class="text-secondary mb-0">30日以内に失効するポイントを一覧表示。7日以内は赤で強調します。</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <span class="icon-box warning mb-3"><i class="bi bi-moon-stars"></i></span>
+                    <h5 class="fw-bold">休眠アカウント検出</h5>
+                    <p class="text-secondary mb-0">180日以上使っていないアカウントを自動で見つけて、ログインページへご案内。</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <span class="icon-box success mb-3"><i class="bi bi-shield-lock"></i></span>
+                    <h5 class="fw-bold">パスワードは保存しない</h5>
+                    <p class="text-secondary mb-0">各サービスのパスワードは預かりません。登録メールとログインURLだけを記録します。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 3. 사용 방법 ===== -->
+<section class="section bg-white">
+    <div class="container">
+        <h2 class="section-title">使い方はかんたん3ステップ</h2>
+        <p class="section-lead">登録は1分で完了します。</p>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <span class="step-number mb-3">1</span>
+                <h6 class="fw-bold">アカウントを登録</h6>
+                <p class="text-secondary small">使っているポイントサービスを選んで登録</p>
+            </div>
+            <div class="col-md-4">
+                <span class="step-number mb-3">2</span>
+                <h6 class="fw-bold">残高と期限を入力</h6>
+                <p class="text-secondary small">ポイント数と有効期限をメモ</p>
+            </div>
+            <div class="col-md-4">
+                <span class="step-number mb-3">3</span>
+                <h6 class="fw-bold">ダッシュボードで確認</h6>
+                <p class="text-secondary small">失効間近・休眠アカウントがひと目でわかる</p>
+            </div>
+        </div>
+        <div class="text-center mt-4" sec:authorize="isAnonymous()">
+            <a th:href="@{/signup}" class="btn btn-primary btn-lg px-5">今すぐ始める</a>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

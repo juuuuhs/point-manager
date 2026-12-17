@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.pointmanager.mapper.PointServiceMapper">
+
+    <!--
+        전체 목록 (id 순서대로)
+        resultType 은 "바구니"가 아니라 "그릇 하나"의 타입을 씀 → MyBatis 가 알아서 List 에 담아줌
+    -->
+    <select id="findAll" resultType="com.pointmanager.dto.PointServiceDto">
+        SELECT * FROM point_services ORDER BY id
+    </select>
+
+    <select id="findByName" resultType="com.pointmanager.dto.PointServiceDto">
+        select * from point_services where name = #{name}
+    </select>
+<!--저장하기-->
+    <insert id="insert" parameterType="com.pointmanager.dto.PointServiceDto">
+        insert into point_services(name, login_url) values (#{name}, #{loginUrl})
+    </insert>
+    <!--수정 전 입력칸 채우기-->
+    <select id="findById" resultType="com.pointmanager.dto.PointServiceDto">
+        select * from point_services where id = #{id}
+    </select>
+    <!-- 수정-->
+    <update id="update">
+        update point_services
+        set name = #{name}, login_url = #{loginUrl}
+        where id = #{id}
+    </update>
+    <!-- 삭제-->
+    <delete id="delete">
+        delete from point_services where id = #{id}
+    </delete>
+</mapper>

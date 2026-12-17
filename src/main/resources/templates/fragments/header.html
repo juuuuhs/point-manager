@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!-- ===== 공통 헤더 ===== -->
+<nav th:fragment="header" class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+        <!-- 로고 -->
+        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+            <span class="brand-icon"><i class="bi bi-coin"></i></span>
+            ポイントまとめ帳
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+            <!-- 왼쪽 메뉴 (로그인한 사람) -->
+            <ul class="navbar-nav me-auto ms-lg-4">
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/dashboard}"><i class="bi bi-speedometer2 me-1"></i>ダッシュボード</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/accounts}"><i class="bi bi-wallet2 me-1"></i>マイポイント</a>
+                </li>
+                <!-- 관리자만 -->
+                <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-gear me-1"></i>管理者
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/admin/services}"><i class="bi bi-grid me-2"></i>ポイントサービス管理</a></li>
+                        <li><a class="dropdown-item" th:href="@{/admin/campaigns}"><i class="bi bi-megaphone me-2"></i>キャンペーン管理</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- 오른쪽 메뉴 -->
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <!-- 로그인 안 했을 때 -->
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="nav-link" th:href="@{/login}">ログイン</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="btn btn-primary btn-sm rounded-pill px-3" th:href="@{/signup}">新規登録</a>
+                </li>
+
+                <!-- 로그인 했을 때: 이메일 + 드롭다운 -->
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle fs-5"></i>
+                        <span sec:authentication="name">user@example.com</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <form th:action="@{/logout}" method="post">
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i>ログアウト
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== 공통 푸터 ===== -->
+<footer th:fragment="footer" class="site-footer mt-5 py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-muted">
+        <span>&copy; 2026 ポイントまとめ帳</span>
+        <span>Spring Boot · MyBatis · Thymeleaf · Bootstrap</span>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+# 8080 = 이 PC의 Oracle DB, 8081 = staybooking 프로젝트 → 겹치지 않게 8082 사용
+server:
+  port: 8082
+
+spring:
+  application:
+    name: point-manager
+
+  # DB 아이디/비밀번호는 GitHub 에 올라가면 안 되므로 별도 파일(application-secret.yml)에 둔다.
+  # application-secret.yml 은 .gitignore 에 등록되어 있어 GitHub 에 올라가지 않음.
+  config:
+    import: optional:classpath:application-secret.yml
+
+  # MySQL 접속 정보 (pointdb 라는 데이터베이스를 사용)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/pointdb?serverTimezone=Asia/Tokyo&characterEncoding=UTF-8
+
+  # 개발 중에는 HTML 을 수정하면 새로고침만으로 반영되게 캐시 끄기
+  thymeleaf:
+    cache: false
+
+mybatis:
+  # SQL 을 작성할 XML 파일 위치 (src/main/resources/mapper/ 아래)
+  mapper-locations: classpath:mapper/**/*.xml
+  # XML 에서 resultType="UserDto" 처럼 패키지명 없이 클래스 이름만 쓸 수 있게 해줌
+  type-aliases-package: com.pointmanager.dto
+  configuration:
+    # DB 컬럼 user_name  ->  Java 필드 userName 으로 자동 변환
+    map-underscore-to-camel-case: true
+
+# 실행되는 SQL 을 콘솔에 출력 (공부할 때 아주 유용)
+logging:
+  level:
+    com.pointmanager.mapper: debug

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.pointmanager.mapper.PointBalanceMapper">
+
+    <!-- 잔액 목록: 기한이 가까운 순서, 무기한은 맨 아래 -->
+    <select id="findByAccountId" resultType="com.pointmanager.dto.PointBalanceDto">
+        SELECT * FROM point_balances
+        WHERE account_id = #{accountId}
+        ORDER BY expire_date IS NULL, expire_date
+    </select>
+
+    <!-- 합계 (잔액이 하나도 없으면 0) -->
+    <select id="sum" resultType="int">
+        SELECT COALESCE(SUM(points), 0) FROM point_balances
+        WHERE account_id = #{accountId}
+    </select>
+
+    <insert id="insert">
+        insert into point_balances(account_id,points,point_type,expire_date)
+            values(#{accountId},#{points},#{pointType},#{expireDate})
+    </insert>
+
+    <delete id="delete">
+        delete from point_balances where id = #{id} and account_id = #{accountId}
+    </delete>
+
+    <select id="findByIdAndAccountId" resultType="com.pointmanager.dto.PointBalanceDto">
+        select * from point_balances
+        where id = #{id} and account_id = #{accountId}
+    </select>
+
+    <!-- 잔액에서 뺴기 (잔액이 모자라면 아무것도 안 바뀜) -->
+    <update id="subtract">
+        update point_balances
+        set points = points - #{amount}
+        where id = #{id} and points &gt;= #{amount}
+    </update>
+
+    <!-- 0이 된 줄 지우기 -->
+    <delete id="deleteIfEmpty">
+        delete from point_balances where id = #{id} and points = 0
+    </delete>
+</mapper>

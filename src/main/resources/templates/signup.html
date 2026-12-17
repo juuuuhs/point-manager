@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('新規登録')}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="auth-wrap">
+    <div class="container">
+        <div class="card auth-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <span class="icon-box mb-3"><i class="bi bi-person-plus"></i></span>
+                <h1 class="h4 fw-bold mb-1">新規登録</h1>
+                <p class="text-secondary small mb-0">1分で完了。ポイント管理を始めましょう。</p>
+            </div>
+
+            <form th:action="@{/signup}" th:object="${user}" method="post">
+                <!-- 이메일 -->
+                <div class="mb-3">
+                    <label class="form-label small fw-medium">メールアドレス</label>
+                    <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" th:field="*{email}" class="form-control" th:errorclass="is-invalid"
+                               placeholder="you@example.com" required autofocus>
+                        <div class="invalid-feedback" th:errors="*{email}"></div>
+                    </div>
+                </div>
+                <!-- 비밀번호 -->
+                <div class="mb-3">
+                    <label class="form-label small fw-medium">パスワード</label>
+                    <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" th:field="*{password}" class="form-control" th:errorclass="is-invalid"
+                               placeholder="8文字以上" required>
+                        <div class="invalid-feedback" th:errors="*{password}"></div>
+                    </div>
+                </div>
+                <!-- 닉네임 -->
+                <div class="mb-4">
+                    <label class="form-label small fw-medium">ニックネーム</label>
+                    <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" th:field="*{nickname}" class="form-control" th:errorclass="is-invalid"
+                               placeholder="例）たろう" required>
+                        <div class="invalid-feedback" th:errors="*{nickname}"></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">登録する</button>
+            </form>
+
+            <p class="text-center small text-secondary mt-4 mb-0">
+                すでにアカウントをお持ちの方は <a th:href="@{/login}" class="fw-medium">ログイン</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

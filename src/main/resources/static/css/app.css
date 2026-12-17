@@ -1,0 +1,157 @@
+/* ============================================
+   ポイントまとめ帳 디자인
+   ============================================ */
+
+/* ---- 1. 색, 폰트, 둥근 정도 (Bootstrap 기본값 덮어쓰기) ---- */
+:root {
+    --brand: #4f46e5;          /* 메인 색 (인디고) */
+    --brand-dark: #4338ca;     /* 마우스를 올렸을 때 */
+    --brand-soft: #eef2ff;     /* 아주 연한 메인 색 (배경용) */
+
+    --bs-primary: #4f46e5;
+    --bs-primary-rgb: 79, 70, 229;
+    --bs-link-color: #4f46e5;
+    --bs-link-color-rgb: 79, 70, 229;
+    --bs-link-hover-color: #4338ca;
+    --bs-link-hover-color-rgb: 67, 56, 202;
+
+    --bs-body-font-family: "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-body-bg: #f6f7fb;
+    --bs-body-color: #1f2937;
+    --bs-border-radius: .6rem;
+    --bs-border-radius-lg: 1rem;
+}
+
+/* ---- 2. 버튼 ---- */
+.btn { font-weight: 500; }
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+    --bs-btn-active-bg: var(--brand);
+    --bs-btn-active-border-color: var(--brand);
+}
+
+/* ---- 3. 입력칸: 선택했을 때 메인 색 테두리 ---- */
+.form-control:focus, .form-select:focus {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 .25rem rgba(79, 70, 229, .15);
+}
+
+/* ---- 4. 카드, 표 ---- */
+.card {
+    border: 1px solid #eceef3;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .05);
+}
+.table-card { overflow: hidden; }           /* 카드 안의 표 모서리를 둥글게 */
+.table-card .table { margin-bottom: 0; }
+.table > thead th {
+    font-size: .8rem; font-weight: 500; color: #6b7280;
+    background: #f9fafb; border-bottom-width: 1px;
+}
+
+/* ---- 5. 헤더 ---- */
+.navbar-brand { font-weight: 700; color: #111827; }
+.brand-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--brand); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.navbar .nav-link { color: #4b5563; font-weight: 500; }
+.navbar .nav-link:hover { color: var(--brand); }
+
+/* ---- 6. 페이지 제목 ---- */
+.page-header { margin: 2rem 0 1.5rem; }
+.page-title { font-weight: 700; margin: 0; }
+.page-subtitle { color: #6b7280; margin: .25rem 0 0; }
+
+/* ---- 7. 아이콘이 들어가는 둥근 네모 ---- */
+.icon-box {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    background: var(--brand-soft); color: var(--brand);
+}
+.icon-box.danger  { background: #fef2f2; color: #dc2626; }
+.icon-box.warning { background: #fffbeb; color: #d97706; }
+.icon-box.success { background: #ecfdf5; color: #059669; }
+
+/* ---- 8. 홈 화면 ---- */
+.hero {
+    background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 50%, #fff7ed 100%);
+    padding: 5rem 0 4.5rem;
+}
+.hero-title { font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.hero-badge {
+    display: inline-block; padding: .35rem .8rem; border-radius: 999px;
+    background: #fff; color: var(--brand); font-size: .85rem; font-weight: 500;
+    border: 1px solid #e0e7ff;
+}
+.section { padding: 4.5rem 0; }
+.section-title { font-weight: 700; text-align: center; margin-bottom: .5rem; }
+.section-lead { text-align: center; color: #6b7280; margin-bottom: 2.5rem; }
+.step-number {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ---- 9. 푸터 ---- */
+.site-footer { background: #fff; border-top: 1px solid #eceef3; }
+
+/* ---- 10. 기간 한정 포인트 딱지 (보라) ---- */
+.badge-limited {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+/* ---- 11. 로그인 · 회원가입 ---- */
+.auth-wrap {
+    min-height: calc(100vh - 140px);     /* 화면 세로 가운데에 카드 */
+    display: flex; align-items: center;
+    padding: 3rem 0;
+}
+.auth-card { max-width: 440px; width: 100%; margin: 0 auto; }
+.input-group-text { background: #fff; color: #9ca3af; }
+
+/* ---- 12. 에러 화면 ---- */
+.error-code { font-size: 5rem; font-weight: 700; color: var(--brand); line-height: 1; }
+
+/* ---- 13. 숫자 카드 (대시보드) ---- */
+.stat-card { padding: 1.25rem 1.5rem; }
+.stat-label { font-size: .85rem; color: #6b7280; }
+.stat-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.stat-unit { font-size: .9rem; font-weight: 500; color: #6b7280; margin-left: .15rem; }
+
+/* ---- 14. 카드 머리 (표 위의 제목) ---- */
+.card-header {
+    background: #fff; border-bottom: 1px solid #eceef3;
+    padding: 1rem 1.25rem; font-weight: 700;
+}
+
+/* ---- 15. 연한 메인 색 버튼 ---- */
+.btn-soft-primary { background: var(--brand-soft); color: var(--brand); border: none; }
+.btn-soft-primary:hover { background: #e0e7ff; color: var(--brand-dark); }
+
+/* ---- 16. 비어 있을 때 화면 ---- */
+.empty-state { text-align: center; padding: 3.5rem 1rem; }
+.empty-state .icon-box { width: 64px; height: 64px; font-size: 1.8rem; }
+
+/* ---- 17. 푸터를 항상 화면 맨 아래에 ---- */
+body {
+    min-height: 100vh;           /* 화면 높이만큼은 최소로 */
+    display: flex;
+    flex-direction: column;      /* 헤더 → 본문 → 푸터를 세로로 */
+}
+.site-footer { margin-top: auto !important; }   /* 남는 공간을 푸터 위에 몰아서, 푸터를 맨 아래로 밀기 */
+main { padding-bottom: 3rem; }                  /* 본문과 푸터 사이 여백 */

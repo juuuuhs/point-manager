@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.pointmanager.mapper.PointUsageMapper">
+
+    <!-- 내역 저장 (used_at db가 지금 시간으로 )-->
+    <insert id="insert">
+        insert into point_usages (account_id, point_type,points)
+         values (#{accountId},#{pointType},#{points})
+    </insert>
+
+    <!-- 최근 10건 (새로운 것부터) -->
+    <select id="findRecentByAccountId" resultType="com.pointmanager.dto.PointUsageDto">
+        select * from point_usages
+        where account_id = #{accountId}
+        order by used_at desc
+        limit 10
+    </select>
+</mapper>

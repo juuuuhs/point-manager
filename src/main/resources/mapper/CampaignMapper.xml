@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.pointmanager.mapper.CamPaignMapper">
+
+    <!-- 관리자 목록: 서비스 이름까지, 종료일이 늦은 것부터 -->
+    <select id="findAll" resultType="com.pointmanager.dto.PointCampaignDto">
+        SELECT c.*, s.name AS service_name
+        FROM point_campaigns c
+        JOIN point_services s ON c.service_id = s.id
+        ORDER BY c.end_date DESC
+    </select>
+    <!-- 번호로 하나 (수정 화면용) -->
+    <select id="findById" resultType="com.pointmanager.dto.PointCampaignDto">
+        SELECT c.*, s.name AS service_name
+        FROM point_campaigns c
+        JOIN point_services s ON c.service_id = s.id
+        WHERE c.id = #{id}
+    </select>
+    <!-- 사용자 대시보드: 내가 계정을 가진 서비스의, 오늘 진행 중인 캠페인 -->
+    <select id="findActiveForUser" resultType="com.pointmanager.dto.PointCampaignDto">
+        SELECT c.*, s.name AS service_name,
+        DATEDIFF(c.end_date, CURDATE()) AS days_left
+        FROM point_campaigns c
+        JOIN point_services s ON c.service_id = s.id
+        WHERE CURDATE() BETWEEN c.start_date AND c.end_date
+        AND c.service_id IN (SELECT service_id FROM point_accounts WHERE user_id = #{userId})
+        ORDER BY c.end_date
+    </select>
+    <insert id="insert">
+        insert into point_campaigns(service_id,title,description,url,start_date,end_date)
+                    values (#{serviceId},#{title},#{description},#{url},#{startDate},#{endDate})
+    </insert>
+
+    <update id="update">
+        update point_campaigns
+        set service_id = #{serviceId}, title = #{title}, url = #{url}, description = #{description},
+            start_date = #{startDate}, end_date =#{endDate}
+        where id = #{id}
+    </update>
+
+    <delete id="delete">
+        delete from point_campaigns where id = #{id}
+    </delete>
+
+</mapper>

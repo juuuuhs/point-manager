@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('キャンペーン')}"></head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container" style="max-width: 640px;">
+    <div class="page-header">
+        <a th:href="@{/admin/campaigns}" class="text-secondary small text-decoration-none">
+            <i class="bi bi-chevron-left"></i> キャンペーン管理
+        </a>
+        <h1 class="page-title h3 mt-2"
+            th:text="${campaign.id == null} ? 'キャンペーン登録' : 'キャンペーン編集'">キャンペーン登録</h1>
+    </div>
+
+    <div class="card p-4">
+        <form th:action="${campaign.id == null} ? @{/admin/campaigns/new} : @{/admin/campaigns/{id}/edit(id=${campaign.id})}"
+              th:object="${campaign}" method="post">
+
+            <!-- 전체 에러 (기간 순서 등) -->
+            <div class="alert alert-danger small" th:if="${#fields.hasGlobalErrors()}">
+                <p class="mb-0" th:each="err : ${#fields.globalErrors()}" th:text="${err}">エラー</p>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-medium">サービス <span class="text-danger">*</span></label>
+                <select th:field="*{serviceId}" class="form-select" th:errorclass="is-invalid">
+                    <option value="">選択してください</option>
+                    <option th:each="s : ${services}" th:value="${s.id}" th:text="${s.name}">楽天ポイント</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{serviceId}"></div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-medium">キャンペーン名 <span class="text-danger">*</span></label>
+                <input type="text" th:field="*{title}" class="form-control" th:errorclass="is-invalid"
+                       placeholder="例）楽天スーパーSALE ポイント最大10倍">
+                <div class="invalid-feedback" th:errors="*{title}"></div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                    <label class="form-label fw-medium">開始日 <span class="text-danger">*</span></label>
+                    <input type="date" th:field="*{startDate}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{startDate}"></div>
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label fw-medium">終了日 <span class="text-danger">*</span></label>
+                    <input type="date" th:field="*{endDate}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{endDate}"></div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-medium">詳細URL</label>
+                <div class="input-group has-validation">
+                    <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+                    <input type="url" th:field="*{url}" class="form-control" th:errorclass="is-invalid" placeholder="https://">
+                    <div class="invalid-feedback" th:errors="*{url}"></div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-medium">メモ</label>
+                <textarea th:field="*{description}" class="form-control" rows="3" th:errorclass="is-invalid"
+                          placeholder="例）エントリー必須。楽天カード利用で+2倍"></textarea>
+                <div class="invalid-feedback" th:errors="*{description}"></div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a th:href="@{/admin/campaigns}" class="btn btn-outline-secondary">キャンセル</a>
+                <button type="submit" class="btn btn-primary px-4"
+                        th:text="${campaign.id == null} ? '登録する' : '更新する'">登録する</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

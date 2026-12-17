@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.pointmanager.mapper.DashboardMapper">
+
+    <!-- 내 포인트 합계 (이미 기한이 지난 건 빼기) -->
+    <select id="totalPoints" resultType="int">
+        SELECT COALESCE(SUM(b.points), 0)
+        FROM point_balances b
+        JOIN point_accounts a ON b.account_id = a.id
+        WHERE a.user_id = #{userId}
+        AND (b.expire_date IS NULL OR b.expire_date >= CURDATE())
+    </select>
+
+    <!-- 30일 안에 사라지는 포인트 합계 -->
+    <select id="expiredPoints" resultType="int">
+        SELECT COALESCE(SUM(b.points), 0)
+        FROM point_balances b
+        JOIN point_accounts a ON b.account_id = a.id
+        WHERE a.user_id = #{userId}
+        AND b.expire_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+    </select>
+
+    <!-- 기한 임박 목록 (테이블 3개 JOIN) -->
+    <select id="findExpiring" resultType="com.pointmanager.dto.ExpiringPointDto">
+        SELECT s.name AS service_name,
+        b.point_type,
+        b.points,
+        b.expire_date,
+        DATEDIFF(b.expire_date, CURDATE()) AS days_left
+        FROM point_balances b
+        JOIN point_accounts a ON b.account_id = a.id
+        JOIN point_services s ON a.service_id = s.id
+        WHERE a.user_id = #{userId}
+        AND b.expire_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+        ORDER BY b.expire_date
+    </select>
+
+    <!-- 휴면 계정 목록 (마지막 이용일이 180일보다 전) -->
+    <select id="findDormant" resultType="com.pointmanager.dto.DormantAccountDto">
+        SELECT s.name AS service_name,
+        a.registered_email,
+        a.last_used_date,
+        s.login_url,
+        DATEDIFF(CURDATE(), a.last_used_date) AS days_unused
+        FROM point_accounts a
+        JOIN point_services s ON a.service_id = s.id
+        WHERE a.user_id = #{userId}
+        AND a.last_used_date &lt; DATE_SUB(CURDATE(), INTERVAL 180 DAY)
+        ORDER BY a.last_used_date
+    </select>
+
+</mapper>
