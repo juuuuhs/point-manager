@@ -1,0 +1,14 @@
+target/
+*.log
+
+### DBパスワードが入っているファイル ###
+application-secret.yml
+
+### IntelliJ ###
+.idea/
+*.iml
+out/
+
+### OS ###
+.DS_Store
+Thumbs.db
