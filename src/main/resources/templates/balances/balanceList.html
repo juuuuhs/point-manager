@@ -87,42 +87,43 @@
                                         </button>
                                     </form>
                                 </div>
-                                <!-- 이용 내역 -->
-                                <div class="card table-card mt-4">
-                                    <div class="card-header">
-                                        <i class="bi bi-clock-history me-2"></i>利用履歴<span class="text-secondary fw-normal small ms-2">最新10件</span>
-                                    </div>
-                                    <div class="table-responsive">
-                                        <table class="table align-middle">
-                                            <thead>
-                                            <tr>
-                                                <th class="ps-4">日時</th>
-                                                <th>種類</th>
-                                                <th class="text-end pe-4">使用ポイント</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody>
-                                            <tr th:each="u : ${usages}">
-                                                <td class="ps-4 text-secondary" th:text="${#temporals.format(u.usedAt, 'yyyy/MM/dd HH:mm')}">2026/12/13 14:30</td>
-                                                <td>
-                                                    <span th:if="${u.pointType == 'LIMITED'}" class="badge rounded-pill badge-limited">期間限定</span>
-                                                    <span th:unless="${u.pointType == 'LIMITED'}" class="badge rounded-pill text-bg-light border">通常</span>
-                                                </td>
-                                                <td class="text-end pe-4 fw-bold text-danger" th:text="'-' + ${#numbers.formatInteger(u.points, 1, 'COMMA')}">-300</td>
-                                            </tr>
-                                            <tr th:if="${#lists.isEmpty(usages)}">
-                                                <td colspan="3" class="text-center text-secondary py-4">まだ利用履歴はありません</td>
-                                            </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(balances)}">
                             <td colspan="4" class="text-center text-secondary py-4">
                                 残高が登録されていません。右のフォームから追加しましょう。
                             </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 이용 내역 (잔액 표 밖, 한 번만 표시) -->
+            <div class="card table-card mt-4">
+                <div class="card-header">
+                    <i class="bi bi-clock-history me-2"></i>利用履歴<span class="text-secondary fw-normal small ms-2">最新10件</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                        <tr>
+                            <th class="ps-4">日時</th>
+                            <th>種類</th>
+                            <th class="text-end pe-4">使用ポイント</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="u : ${usages}">
+                            <td class="ps-4 text-secondary" th:text="${#temporals.format(u.usedAt, 'yyyy/MM/dd HH:mm')}">2026/12/13 14:30</td>
+                            <td>
+                                <span th:if="${u.pointType == 'LIMITED'}" class="badge rounded-pill badge-limited">期間限定</span>
+                                <span th:unless="${u.pointType == 'LIMITED'}" class="badge rounded-pill text-bg-light border">通常</span>
+                            </td>
+                            <td class="text-end pe-4 fw-bold text-danger" th:text="'-' + ${#numbers.formatInteger(u.points, 1, 'COMMA')}">-300</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(usages)}">
+                            <td colspan="3" class="text-center text-secondary py-4">まだ利用履歴はありません</td>
                         </tr>
                         </tbody>
                     </table>
