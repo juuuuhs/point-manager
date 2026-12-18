@@ -83,16 +83,3 @@ CREATE TABLE IF NOT EXISTS point_balances (
     created_at datetime not null default current_timestamp,
     foreign key(service_id) references point_services(id) on delete cascade
     );
-    
-	show tables;
-    
-    select*from pointdb.users;
-    delete from pointdb.users where email = 'claude-test@example.com';
-
--- 잘못 만들어진 테이블 정리 (없으면 그냥 넘어감)
-DROP TABLE IF EXISTS point_balances;   -- 자식부터 지워야 함
-DROP TABLE IF EXISTS point_accounts;
-DROP TABLE IF EXISTS uses;
-DROP TABLE IF EXISTS usesrs;
-
-update pointdb.users set role = 'ROLE_ADMIN' where email = 'java02@sdf.com';

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポイントまとめ帳 プロジェクト紹介</title>
+<meta name="description" content="複数のポイントサービスの残高と有効期限をまとめて管理するWebアプリの紹介ページ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1e2338; --sub:#5b6279; --line:#dfe2ee; --brand:#4f46e5; --deep:#25215e; --tint:#eef0ff; --soft:#f6f7fc; --red:#c92a3a; --amber:#ffc107; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; padding:28px 16px; background:#dde0ec; color:var(--ink); font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; font-size:15px; line-height:1.7; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .slide { width:100%; max-width:1280px; min-height:720px; margin:0 auto 28px; background:#fff; display:grid; grid-template-columns:270px minmax(0,1fr); overflow:hidden; border-radius:10px; }
+  .rail { background:var(--deep); color:#fff; padding:44px 30px 30px; display:flex; flex-direction:column; }
+  .rail .no { font-size:52px; font-weight:900; line-height:1; color:#a9a4ff; }
+  .rail h2 { font-size:27px; line-height:1.4; margin:18px 0 10px; text-wrap:balance; }
+  .rail p { margin:0; font-size:14px; color:#cfd0ee; }
+  .rail .pg { margin-top:auto; padding-top:24px; font-size:13px; color:#b4b4dc; font-variant-numeric:tabular-nums; }
+  .main { padding:44px 46px; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:24px; }
+  h3 { font-size:18px; margin:0 0 8px; line-height:1.5; }
+  p { margin:0; }
+  ul { margin:0; padding-left:20px; } li { margin:3px 0; }
+  .lead { font-size:20px; line-height:1.75; font-weight:500; }
+  .sub { color:var(--sub); font-size:14px; }
+  .g2,.g3,.g4 { display:grid; gap:18px; }
+  .g2 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g3 { grid-template-columns:repeat(3,minmax(0,1fr)); } .g4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .card { border:1px solid var(--line); border-radius:10px; padding:20px 22px; min-width:0; }
+  .soft { background:var(--soft); border-color:transparent; }
+  .num b { display:block; font-size:34px; font-weight:900; color:var(--brand); line-height:1.25; }
+  dl { margin:0; } dt { font-weight:700; margin-top:12px; } dt:first-child { margin-top:0; } dd { margin:0; color:var(--sub); font-size:14px; }
+  .flow { display:flex; align-items:stretch; gap:26px; }
+  .flow > div { flex:1; min-width:0; background:var(--tint); border-radius:10px; padding:14px 8px; text-align:center; position:relative; font-weight:700; }
+  .flow > div span { display:block; font-weight:400; font-size:13px; color:var(--sub); line-height:1.5; }
+  .flow > div:not(:last-child)::after { content:"→"; position:absolute; right:-22px; top:50%; transform:translateY(-50%); color:var(--brand); font-weight:700; }
+  code { font-family:Consolas,Menlo,monospace; font-size:.93em; overflow-wrap:anywhere; }
+  pre { margin:0; background:#1d1f3a; color:#e8e9fb; border-radius:10px; padding:16px 18px; font:13px/1.7 Consolas,Menlo,"Noto Sans JP",monospace; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:8px 0; border-top:1px solid var(--line); vertical-align:top; } tr:first-child td { border-top:0; }
+  td code { font-size:13px; white-space:nowrap; }
+  td:last-child { text-align:right; white-space:nowrap; color:var(--sub); padding-left:10px; }
+  .scope { font-size:13px; color:var(--brand); font-weight:700; margin-bottom:10px; }
+  .steps { counter-reset:s; list-style:none; padding:0; }
+  .steps li { counter-increment:s; display:grid; grid-template-columns:34px minmax(0,1fr); padding:9px 0; border-top:1px solid var(--line); margin:0; }
+  .steps li:first-child { border-top:0; }
+  .steps li::before { content:counter(s); color:var(--brand); font-weight:900; font-size:18px; line-height:1.4; }
+  .steps b { display:block; } .steps span { color:var(--sub); font-size:14px; }
+  figure { margin:0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; } figcaption { font-size:13px; color:var(--sub); margin-top:8px; }
+  .shot { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:26px; align-items:center; }
+  .demo { display:grid; grid-template-columns:minmax(0,2.5fr) minmax(0,1fr); gap:26px; align-items:center; }
+  video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#111; border:1px solid var(--line); border-radius:8px; }
+  .badge { display:inline-block; border-radius:99px; font-size:13px; font-weight:700; padding:2px 11px; white-space:nowrap; }
+  .scroll { overflow-x:auto; } .erd { display:block; width:100%; min-width:680px; height:auto; }
+  .toc { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; }
+  .toc a { display:grid; grid-template-columns:48px 1fr; padding:16px 0; border-top:1px solid var(--line); color:inherit; text-decoration:none; align-items:baseline; }
+  .toc a:hover b, .toc a:focus-visible b { color:var(--brand); text-decoration:underline; }
+  .toc i { font-style:normal; font-weight:900; font-size:20px; color:var(--brand); } .toc b { display:block; font-size:17px; }
+  .cover { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); background:var(--deep); color:#fff; }
+  .cover .txt { padding:60px 30px 60px 64px; display:flex; flex-direction:column; justify-content:center; }
+  .cover h1 { font-size:58px; font-weight:900; line-height:1.2; margin:0 0 18px; text-wrap:balance; }
+  .cover .txt > p { font-size:19px; color:#dcdcf6; }
+  .cover dl { display:grid; grid-template-columns:92px 1fr; gap:8px 12px; margin:40px 0 30px; font-size:15px; }
+  .cover dt { margin:0; font-weight:400; color:#b4b4dc; } .cover dd { color:#fff; font-size:15px; }
+  .btn { align-self:flex-start; background:#fff; color:var(--deep); text-decoration:none; font-weight:700; padding:11px 22px; border-radius:8px; }
+  .btn:hover { background:#e4e4ff; } a:focus-visible { outline:3px solid #a9a4ff; outline-offset:3px; }
+  .cover .pic { align-self:center; padding:40px 0 40px 20px; } .cover .pic img { display:block; width:118%; height:auto; max-width:none; border-radius:10px 0 0 10px; }
+  @media (min-width:1200px) { body { font-size:17px; } h3 { font-size:20px; } .sub,dd,.steps span { font-size:15.5px; } .lead { font-size:22px; } pre { font-size:14.5px; } table { font-size:15px; } .flow > div span,figcaption { font-size:14px; } .main { padding:36px 42px; } }
+  @media (max-width:960px) {
+    body { padding:0; background:#fff; font-size:15px; }
+    .slide,.cover { display:block; min-height:0; margin:0; border-radius:0; }
+    .rail { padding:30px 20px 24px; } .rail .no { font-size:30px; } .rail h2 { margin:8px 0 6px; font-size:24px; } .rail h2 br { display:none; } .rail .pg { display:none; }
+    .main { padding:28px 20px 40px; } .g2,.g3,.shot,.demo,.toc { grid-template-columns:minmax(0,1fr); } .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .flow { flex-direction:column; } .flow > div:not(:last-child)::after { content:"↓"; right:auto; left:50%; top:auto; bottom:-27px; transform:translateX(-50%); }
+    .cover .txt { padding:56px 20px 24px; } .cover h1 { font-size:40px; } .cover .pic { padding:10px 20px 44px; } .cover .pic img { width:100%; border-radius:8px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  @media print { @page { size:1280px 720px; margin:0; } body { padding:0; background:#fff; } .slide { width:1280px; height:720px; margin:0; border-radius:0; break-after:page; } .slide:last-child { break-after:auto; } }
+</style>
+</head>
+<body>
+
+<section class="slide cover">
+  <div class="txt">
+    <h1>ポイント<wbr>まとめ帳</h1>
+    <p>楽天ポイントやdポイントなど、いくつものポイントの残高と有効期限を一か所で管理するWebアプリ</p>
+    <dl>
+      <dt>制作</dt><dd>juuuuhs（個人開発）</dd>
+      <dt>期間</dt><dd>2026年11月27日 〜 12月18日</dd>
+      <dt>使用技術</dt><dd>Java 21 / Spring Boot / MyBatis / MySQL / Thymeleaf</dd>
+    </dl>
+    <a class="btn" href="https://github.com/juuuuhs/point-manager">GitHubでコードを見る</a>
+  </div>
+  <div class="pic"><img src="images/dashboard.png" width="2560" height="2176" alt="ポイントまとめ帳のダッシュボード画面"></div>
+</section>
+
+<section class="slide">
+  <div class="rail"><h2>目次</h2><p>項目を押すと、そのページへ移動します。</p><div class="pg">2 / 15</div></div>
+  <div class="main"><nav class="toc">
+    <a href="#s1"><i>1</i><span><b>プロジェクト概要</b><span class="sub">作った理由と使い方</span></span></a>
+    <a href="#s2"><i>2</i><span><b>技術スタック</b><span class="sub">使った技術とその役割</span></span></a>
+    <a href="#s3"><i>3</i><span><b>アーキテクチャ</b><span class="sub">処理の流れと層の分け方</span></span></a>
+    <a href="#s4"><i>4</i><span><b>要件分析</b><span class="sub">機能の一覧</span></span></a>
+    <a href="#s5"><i>5</i><span><b>画面構成と権限</b><span class="sub">URLとアクセスできる人</span></span></a>
+    <a href="#s6"><i>6</i><span><b>データベース設計</b><span class="sub">6テーブルとERD</span></span></a>
+    <a href="#s7"><i>7</i><span><b>業務ルール</b><span class="sub">失効、休眠、残高不足の判定</span></span></a>
+    <a href="#s8"><i>8</i><span><b>ポイント使用の処理</b><span class="sub">トランザクションの流れ</span></span></a>
+    <a href="#s9"><i>9</i><span><b>実装デモ</b><span class="sub">操作動画3本とダッシュボード</span></span></a>
+    <a href="#s10"><i>10</i><span><b>学びと今後の計画</b><span class="sub">つまずいた点と次の一歩</span></span></a>
+  </nav></div>
+</section>
+
+<section class="slide" id="s1">
+  <div class="rail"><div class="no">1</div><h2>プロジェクト<br>概要</h2><div class="pg">3 / 15</div></div>
+  <div class="main">
+    <p class="lead">日本で生活する中で、ポイントサービスに登録したまま忘れてしまい、気づかないうちに期限が切れる不便さを感じました。「どこに、いくら、いつまで」をひと目で確認できるようにしたのが、このアプリです。</p>
+    <div><h3>使い方の流れ</h3>
+      <div class="flow"><div>会員登録<span>ログイン</span></div><div>アカウント登録<span>サービスを選ぶ</span></div><div>残高を入力<span>有効期限ごと</span></div><div>ダッシュボード<span>失効間近を確認</span></div><div>ポイントを使う<span>履歴に残る</span></div></div>
+    </div>
+    <div class="g4 num">
+      <div class="card soft"><b>12</b>画面</div><div class="card soft"><b>6</b>DBテーブル</div><div class="card soft"><b>2</b>権限（会員、管理者）</div><div class="card soft"><b>30日</b>前から失効をお知らせ</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="rail"><div class="no">2</div><h2>技術スタック</h2><div class="pg">4 / 15</div></div>
+  <div class="main"><div class="g3">
+    <div class="card"><h3>バックエンド</h3><dl><dt>Java 21 / Spring Boot 3.5</dt><dd>アプリケーションの土台</dd><dt>Spring Security</dt><dd>ログイン、権限、BCryptによるハッシュ化</dd><dt>Spring Validation</dt><dd>入力値の検証</dd><dt>MyBatis 3.0</dt><dd>SQLをXMLに分けて管理</dd></dl></div>
+    <div class="card"><h3>フロントエンド</h3><dl><dt>Thymeleaf</dt><dd>サーバー側で画面を生成、権限別のメニュー表示</dd><dt>Bootstrap 5.3</dt><dd>レスポンシブな画面デザイン</dd><dt>Bootstrap Icons</dt><dd>アイコン</dd><dt>Noto Sans JP</dt><dd>日本語フォント</dd></dl></div>
+    <div class="card"><h3>データベース、ツール</h3><dl><dt>MySQL 8</dt><dd>6テーブル、utf8mb4</dd><dt>Maven / Lombok</dt><dd>ビルドとコードの簡略化</dd><dt>IntelliJ IDEA</dt><dd>開発環境</dd><dt>GitHub</dt><dd>コードの公開</dd></dl></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="rail"><div class="no">3</div><h2>アーキテクチャ</h2><p>役割ごとに層を分け、どこに何を書くかを決めました。</p><div class="pg">5 / 15</div></div>
+  <div class="main">
+    <div class="flow"><div>ブラウザ<span>リクエスト</span></div><div>Security<span>認証、権限</span></div><div>Controller<span>入力検証、画面選択</span></div><div>Service<span>業務ルール</span></div><div>Mapper<span>MyBatis XML</span></div><div>MySQL<span>pointdb</span></div></div>
+    <div class="g3">
+      <div class="card"><h3>Controller（7）</h3><p>リクエストの値を受け取り、Serviceを呼び、表示する画面を決めます。SQLや業務ルールは書きません。</p></div>
+      <div class="card"><h3>Service（7）</h3><p>本人のデータかどうか、残高は足りるかなどを判断します。DBを変更する処理は<code>@Transactional</code>でまとめます。</p></div>
+      <div class="card"><h3>Mapper（7）</h3><p>SQLを実行する層です。SQLはXMLに分け、値は<code>#{}</code>で渡してSQLインジェクションを防ぎます。</p></div>
+    </div>
+    <div class="card soft"><h3>開発の順番</h3><p>すべての機能を「画面 → テーブル → DTO → Mapper → Service → Controller」の順で、一つずつ完成させました。</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="rail"><div class="no">4</div><h2>要件分析</h2><div class="pg">6 / 15</div></div>
+  <div class="main">
+    <div class="g3">
+      <div class="card"><h3>会員</h3><ul><li>会員登録（メール重複チェック）</li><li>ログイン、ログアウト</li></ul></div>
+      <div class="card"><h3>ポイントアカウント</h3><ul><li>一覧、登録、編集、削除</li><li>公式ログインページへのリンク</li><li>登録後、残高入力へ自動で移動</li></ul></div>
+      <div class="card"><h3>残高</h3><ul><li>有効期限ごとの登録、削除</li><li>通常と期間限定の区別</li><li>ポイントの使用</li><li>利用履歴（最新10件）</li></ul></div>
+      <div class="card"><h3>ダッシュボード</h3><ul><li>合計ポイント</li><li>30日以内に失効するポイント</li><li>180日以上未使用の休眠アカウント</li><li>開催中のキャンペーン</li></ul></div>
+      <div class="card"><h3>管理者</h3><ul><li>ポイントサービスの登録、編集、削除</li><li>キャンペーンの登録、編集、削除</li><li>キャンペーン期間の前後チェック</li></ul></div>
+      <div class="card soft"><h3>非機能要件</h3><ul><li>パスワードのハッシュ化（BCrypt）</li><li>URL単位の権限制御</li><li>SQLインジェクション対策</li><li>レスポンシブ対応</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="rail"><div class="no">5</div><h2>画面構成と<br>権限</h2><p>権限はSpring SecurityがURLごとに確認します。</p><div class="pg">7 / 15</div></div>
+  <div class="main"><div class="g3">
+    <div class="card"><h3>公開エリア</h3><div class="scope">誰でもアクセス可</div><table><tr><td><code>/</code></td><td>トップ</td></tr><tr><td><code>/signup</code></td><td>会員登録</td></tr><tr><td><code>/login</code></td><td>ログイン</td></tr></table></div>
+    <div class="card"><h3>会員エリア</h3><div class="scope">ログインが必要</div><table><tr><td><code>/dashboard</code></td><td>ホーム</td></tr><tr><td><code>/accounts</code></td><td>一覧</td></tr><tr><td><code>/accounts/new</code></td><td>登録</td></tr><tr><td><code>/accounts/{id}/edit</code></td><td>編集</td></tr><tr><td><code>/accounts/{id}/balances</code></td><td>残高</td></tr></table></div>
+    <div class="card"><h3>管理者エリア</h3><div class="scope">ADMINのみ</div><table><tr><td><code>/admin/services</code></td><td>一覧</td></tr><tr><td><code>/admin/services/new</code></td><td>登録</td></tr><tr><td><code>/admin/services/{id}/edit</code></td><td>編集</td></tr><tr><td><code>/admin/campaigns</code></td><td>一覧</td></tr><tr><td><code>/admin/campaigns/new</code></td><td>登録</td></tr><tr><td><code>/admin/campaigns/{id}/edit</code></td><td>編集</td></tr></table></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="rail"><div class="no">6</div><h2>データベース<br>設計とERD</h2><p>point_accountsが、会員とサービスをつなぐ中心のテーブルです。</p><div class="pg">8 / 15</div></div>
+  <div class="main">
+    <div class="scroll"><svg class="erd" viewBox="0 0 900 392" role="img" aria-label="6テーブルのER図。会員1人に複数のアカウント、アカウント1つに複数の残高と利用履歴、サービス1つに複数のアカウントとキャンペーンがある" font-family="'Noto Sans JP',sans-serif">
+      <g stroke="#4f46e5" stroke-width="2" fill="none"><path d="M240 85H330"/><path d="M570 85H660"/><path d="M450 170V232"/><path d="M450 200H120V232"/><path d="M780 170V232"/></g>
+      <g font-size="14" font-weight="700" fill="#4f46e5"><text x="248" y="77">1</text><text x="313" y="77">N</text><text x="577" y="77">N</text><text x="645" y="77">1</text><text x="459" y="187">1</text><text x="459" y="226">N</text><text x="129" y="226">N</text><text x="789" y="187">1</text><text x="789" y="226">N</text></g>
+      <g fill="#fff" stroke="#c9cde0"><rect x=".5" y="1" width="239" height="169" rx="8"/><rect x="330.5" y="1" width="239" height="169" rx="8"/><rect x="660.5" y="1" width="239" height="169" rx="8"/><rect x=".5" y="232" width="239" height="159" rx="8"/><rect x="330.5" y="232" width="239" height="159" rx="8"/><rect x="660.5" y="232" width="239" height="159" rx="8"/></g>
+      <g font-size="15" font-weight="700" fill="#25215e"><text x="16" y="30">users（会員）</text><text x="346" y="30">point_accounts（アカウント）</text><text x="676" y="30">point_services（サービス）</text><text x="16" y="261">point_balances（残高）</text><text x="346" y="261">point_usages（利用履歴）</text><text x="676" y="261">point_campaigns</text></g>
+      <g font-size="13.5" fill="#444b63"><text x="16" y="60">PK id</text><text x="16" y="84">UK email</text><text x="16" y="108">password / nickname</text><text x="16" y="132">role / enabled</text>
+      <text x="346" y="60">PK id</text><text x="346" y="84">FK user_id / FK service_id</text><text x="346" y="108">registered_email / memo</text><text x="346" y="132">last_used_date</text>
+      <text x="676" y="60">PK id</text><text x="676" y="84">UK name</text><text x="676" y="108">login_url</text>
+      <text x="16" y="291">PK id</text><text x="16" y="315">FK account_id</text><text x="16" y="339">point_type / points</text><text x="16" y="363">expire_date（NULLは無期限）</text>
+      <text x="346" y="291">PK id</text><text x="346" y="315">FK account_id</text><text x="346" y="339">point_type / points</text><text x="346" y="363">used_at</text>
+      <text x="676" y="291">PK id</text><text x="676" y="315">FK service_id</text><text x="676" y="339">title / description / url</text><text x="676" y="363">start_date / end_date</text></g>
+    </svg></div>
+    <div class="g3">
+      <div><h3>残高を別テーブルにした理由</h3><p class="sub">同じサービスでも「通常」と「期間限定」で期限が違うため、期限ごとに1行ずつ保存します。</p></div>
+      <div><h3>一緒に消えるデータ</h3><p class="sub">アカウントを削除すると、残高と履歴も消えます（ON DELETE CASCADE）。</p></div>
+      <div><h3>消せないデータ</h3><p class="sub">誰かが使っているサービスは、外部キー制約で削除できません。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="rail"><div class="no">7</div><h2>業務ルール</h2><p>判定はすべてサーバー側で行います。</p><div class="pg">9 / 15</div></div>
+  <div class="main"><div class="g2">
+    <div class="card"><h3>失効間近の判定</h3><pre>expire_date BETWEEN CURDATE()
+  AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)</pre><p style="margin-top:12px">残り7日以内は <span class="badge" style="background:var(--red);color:#fff">あと7日</span>、それより先は <span class="badge" style="background:var(--amber)">あと19日</span> と色を分けます。期限が過ぎた分は合計に入れません。</p></div>
+    <div class="card"><h3>休眠アカウントの判定</h3><pre>last_used_date
+  &lt; DATE_SUB(CURDATE(), INTERVAL 180 DAY)</pre><p style="margin-top:12px">180日より長く使っていないアカウントを表示します。ポイントを使うと最終利用日が今日になり、一覧から外れます。</p></div>
+    <div class="card"><h3>本人のデータだけを扱う</h3><pre>WHERE a.id = #{id}
+  AND a.user_id = #{userId}</pre><p style="margin-top:12px">URLの番号を書き換えても、ほかの会員のアカウントは見つからない扱いになります。</p></div>
+    <div class="card"><h3>パスワードを預からない</h3><p>ポイントサービスのパスワードは、漏えいしたときの被害が大きいため保存しません。登録メールのメモと、公式ログインページへのリンクだけを持ちます。</p></div>
+  </div></div>
+</section>
+
+<section class="slide" id="s8">
+  <div class="rail"><div class="no">8</div><h2>ポイント使用<br>の処理</h2><p>1,200ptから300ptを使う場合の例です。</p><div class="pg">10 / 15</div></div>
+  <div class="main">
+    <div class="g2" style="align-items:center">
+      <ol class="steps">
+        <li><div><b>本人確認</b><span>自分のアカウントか、その残高かを確認</span></div></li>
+        <li><div><b>残高を減らす</b><span>1,200 → 900</span></div></li>
+        <li><div><b>0になった残高を削除</b><span>900なので何もしない</span></div></li>
+        <li><div><b>利用履歴を追加</b><span>種類と300ptを記録</span></div></li>
+        <li><div><b>最終利用日を更新</b><span>今日の日付にする</span></div></li>
+      </ol>
+      <div style="display:grid;gap:18px;min-width:0">
+        <pre>UPDATE point_balances
+SET    points = points - #{amount}
+WHERE  id = #{id}
+  AND  points &gt;= #{amount}</pre>
+        <div class="card soft"><h3>残高が足りないとき</h3><p>条件に合う行がなく、更新件数が0になります。その場合は例外を投げ、画面にエラーを表示します。</p></div>
+        <div class="card soft"><h3>途中で失敗したとき</h3><p><code>@Transactional</code>により、すべて元に戻ります。「残高だけ減って履歴がない」状態にはなりません。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s9">
+  <div class="rail"><div class="no">9</div><h2>実装デモ 1<br>会員登録と<br>ログイン</h2><p>約33秒、音声なし</p><div class="pg">11 / 15</div></div>
+  <div class="main">
+    <div class="demo">
+      <video controls muted playsinline preload="metadata" width="1280" height="720" poster="videos/demo-1.jpg" aria-label="会員登録からログインまでの操作動画"><source src="videos/demo-1.mp4" type="video/mp4"></video>
+      <div><h3>動画の流れ</h3><ol class="steps"><li><div><b>会員登録</b><span>登録済みのメールで試す</span></div></li><li><div><b>エラー表示</b><span>重複を知らせ、入力は残す</span></div></li><li><div><b>登録し直す</b><span>完了メッセージを表示</span></div></li><li><div><b>ログイン</b><span>ダッシュボードへ移動</span></div></li></ol></div>
+    </div>
+    <div class="g3"><div><h3>Spring Security</h3><p class="sub">ログイン処理とBCryptによるパスワードの照合</p></div><div><h3>Spring Validation</h3><p class="sub"><code>@Valid</code>で形式や文字数を検証</p></div><div><h3>BindingResult</h3><p class="sub">重複エラーをメール欄に結びつけて表示</p></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="rail"><div class="no">9</div><h2>実装デモ 2<br>ポイントの<br>登録と使用</h2><p>約45秒、音声なし</p><div class="pg">12 / 15</div></div>
+  <div class="main">
+    <div class="demo">
+      <video controls muted playsinline preload="metadata" width="1280" height="720" poster="videos/demo-2.jpg" aria-label="アカウント登録からポイント使用までの操作動画"><source src="videos/demo-2.mp4" type="video/mp4"></video>
+      <div><h3>動画の流れ</h3><ol class="steps"><li><div><b>アカウント登録</b><span>残高画面へ自動で移動</span></div></li><li><div><b>残高を追加</b><span>通常1,200、期間限定500</span></div></li><li><div><b>300ptを使う</b><span>履歴に記録される</span></div></li><li><div><b>ダッシュボード</b><span>合計と失効間近に反映</span></div></li></ol></div>
+    </div>
+    <div class="g3"><div><h3>@Transactional</h3><p class="sub">残高、履歴、最終利用日をまとめて更新</p></div><div><h3>MyBatis</h3><p class="sub"><code>useGeneratedKeys</code>で登録した番号を受け取り、残高画面へ移動</p></div><div><h3>PRGパターン</h3><p class="sub">処理後にリダイレクトし、再読み込みによる二重登録を防止</p></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="rail"><div class="no">9</div><h2>実装デモ 3<br>管理者機能</h2><p>約50秒、音声なし</p><div class="pg">13 / 15</div></div>
+  <div class="main">
+    <div class="demo">
+      <video controls muted playsinline preload="metadata" width="1280" height="720" poster="videos/demo-3.jpg" aria-label="管理者がサービスとキャンペーンを登録する操作動画"><source src="videos/demo-3.mp4" type="video/mp4"></video>
+      <div><h3>動画の流れ</h3><ol class="steps"><li><div><b>管理者メニュー</b><span>ADMINだけに表示</span></div></li><li><div><b>サービスを登録</b><span>会員の選択肢に加わる</span></div></li><li><div><b>期間エラー</b><span>終了日が開始日より前</span></div></li><li><div><b>キャンペーンを登録</b><span>日付を直して完了</span></div></li></ol></div>
+    </div>
+    <div class="g3"><div><h3>権限の制御</h3><p class="sub"><code>/admin/**</code>はADMINのみ。メニューも権限で表示を切り替え</p></div><div><h3>Serviceでの検証</h3><p class="sub">開始日と終了日の前後関係を確認し、フォーム全体のエラーとして表示</p></div><div><h3>外部キー制約</h3><p class="sub">使用中のサービスは削除できないように保護</p></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="rail"><div class="no">9</div><h2>実装画面<br>ダッシュボード</h2><div class="pg">14 / 15</div></div>
+  <div class="main"><div class="shot">
+    <figure><img src="images/dashboard.png" width="2560" height="2176" loading="lazy" alt="合計ポイント、失効間近のポイント、休眠アカウントを表示するダッシュボード"><figcaption>表示しているのはテスト用データです。</figcaption></figure>
+    <ul><li>合計、30日以内の失効、休眠アカウントを上部に表示</li><li>失効が近い順に並べ、残り日数を色で区別</li><li>キャンペーンは、自分が登録しているサービスの開催中のものだけを表示</li><li>アカウント、残高、サービスの3テーブルをJOINして取得</li></ul>
+  </div></div>
+</section>
+
+<section class="slide" id="s10">
+  <div class="rail"><div class="no">10</div><h2>学びと<br>今後の計画</h2><div class="pg">15 / 15</div></div>
+  <div class="main">
+    <div class="g2">
+      <div class="card"><h3>つまずいた点と学び</h3><dl>
+        <dt>500エラーの原因がわからない</dt><dd>ログの「Caused by」を読み、SQLや変数名の間違いを見つけられるようになりました。</dd>
+        <dt>画面に値が表示されない</dt><dd>ControllerでModelに入れた名前と、HTMLで使う名前を照らし合わせるようにしました。</dd>
+        <dt>利用履歴が残高の行数だけ表示された</dt><dd>繰り返し（th:each）の内側に置いていたことが原因で、外側に移して直しました。</dd></dl></div>
+      <div class="card"><h3>使う人の声で変えたこと</h3><dl>
+        <dt>登録後の画面移動</dt><dd>自分で使って面倒に感じたため、アカウント登録後は残高入力へ自動で移動するようにしました。</dd>
+        <dt>キャンペーン表示</dt><dd>日本人の友人の「あると楽しい」という意見から追加しました。</dd></dl></div>
+    </div>
+    <div class="card soft"><h3>今後の計画</h3><ul><li>JUnitによるServiceのテスト</li><li>失効前のメール通知</li><li>管理者による会員管理（一覧、利用停止）</li><li>クラウドへのデプロイ</li></ul></div>
+    <p>ご覧いただき、ありがとうございました。コードは <a href="https://github.com/juuuuhs/point-manager" style="color:var(--brand);font-weight:700">GitHub</a> で公開しています。</p>
+  </div>
+</section>
+
+</body>
+</html>
